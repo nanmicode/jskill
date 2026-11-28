@@ -10,13 +10,19 @@ description = "Local AI Skill library manager for Cursor, Claude, Agents, and Co
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
-authors = [{ name = "Jeff" }]
+authors = [{ name = "Jeff | Indie Builder" }]
 keywords = ["ai", "skills", "cursor", "claude", "codex", "cli"]
 dependencies = [
   "typer>=0.12",
   "rich>=13.0",
   "PyYAML>=6.0",
 ]
+
+[project.urls]
+Homepage = "https://github.com/nanmicode/jskill"
+Repository = "https://github.com/nanmicode/jskill"
+Issues = "https://github.com/nanmicode/jskill/issues"
+Changelog = "https://github.com/nanmicode/jskill/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 dev = ["pytest>=7.0", "pytest-cov>=4.0", "build>=1.0"]
