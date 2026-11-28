@@ -1,0 +1,33 @@
+[build-system]
+# Keep floor compatible with older system Python toolchains (3.9 era).
+requires = ["setuptools>=58", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jskill"
+version = "0.2.1"
+description = "Local AI Skill library manager for Cursor, Claude, Agents, and Codex"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Jeff" }]
+keywords = ["ai", "skills", "cursor", "claude", "codex", "cli"]
+dependencies = [
+  "typer>=0.12",
+  "rich>=13.0",
+  "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "pytest-cov>=4.0", "build>=1.0"]
+
+[project.scripts]
+jskill = "jskill.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"

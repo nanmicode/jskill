@@ -1,0 +1,22 @@
+include LICENSE
+include CHANGELOG.md
+include README.md
+include pyproject.toml
+include setup.cfg
+include setup.py
+
+recursive-include src/jskill *.py
+
+prune tests
+prune .pytest_cache
+prune dist
+prune build
+prune src/jskill.egg-info
+prune *.egg-info
+
+global-exclude *.pyc
+global-exclude __pycache__
+global-exclude .DS_Store
+global-exclude registry.json
+global-exclude deploy_manifest.json
+global-exclude collections.json
