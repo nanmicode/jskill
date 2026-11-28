@@ -137,7 +137,7 @@ def build_status(paths: Paths, *, deep: bool = True) -> StatusReport:
             len(manifest.targets.get("codex", {})),
         ),
     }
-    agents["cursor"].notes.append("V1 physical skill root (main library)")
+    agents["cursor"].notes.append("Main skill library")
     agents["codex"].notes.append(".system is protected / never modified")
 
     codex_user = _count_codex_user(paths.codex_skills)

@@ -125,16 +125,22 @@ def test_add_skill_from_local_multi_repo(fake_home, tmp_path):
 
 
 def test_add_skill_from_git_url(fake_home, tmp_path, monkeypatch):
-    """Git URL + --skill: clone is mocked; only selected skill is copied."""
+    """Git URL + --skill: clone/git helpers mocked; never hits the network."""
     repo = _make_multi_skill_repo(tmp_path)
 
     def fake_clone(url: str, dest: Path) -> None:
         assert "github.com" in url
-        # Simulate shallow clone contents.
+        # Simulate shallow clone contents (plain tree, not a real git repo).
         shutil_copy = __import__("shutil").copytree
         shutil_copy(repo, dest)
 
     monkeypatch.setattr("jskill.ops.add._clone_git", fake_clone)
+    monkeypatch.setattr("jskill.ops.add.git_rev_parse", lambda *_a, **_k: "abc123")
+    monkeypatch.setattr("jskill.ops.add.git_current_branch", lambda *_a, **_k: "main")
+    monkeypatch.setattr(
+        "jskill.ops.add.git_ls_remote_head",
+        lambda *_a, **_k: (_ for _ in ()).throw(AssertionError("no network")),
+    )
 
     name, dest = add_skill(
         fake_home,
@@ -151,6 +157,7 @@ def test_add_skill_from_git_url(fake_home, tmp_path, monkeypatch):
         db.skills["design-mobile-apps"]["source"]
         == "https://github.com/designed-by-ai/skills#design-mobile-apps"
     )
+    assert db.skills["design-mobile-apps"]["commit"] == "abc123"
 
 
 def test_add_skill_not_found(fake_home, tmp_path):

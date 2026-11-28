@@ -41,7 +41,7 @@ from jskill.status import build_status
 
 app = typer.Typer(
     name="jskill",
-    help="Personal AI Skill manager for Cursor / Claude / Agents / Codex.",
+    help="Local package manager for AI Agent Skills (Cursor / Claude / Agents / Codex).",
     add_completion=False,
     no_args_is_help=True,
 )

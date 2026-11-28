@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "jskill"
 version = "0.2.1"
-description = "Local AI Skill library manager for Cursor, Claude, Agents, and Codex"
+description = "The local package manager for AI Agent Skills"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }

@@ -1,4 +1,4 @@
-"""Personal skill collections (name lists + metadata, no content copies)."""
+"""Named skill collections (name lists + metadata, no content copies)."""
 
 from __future__ import annotations
 
