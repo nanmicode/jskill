@@ -14,6 +14,10 @@ All notable changes to jskill are documented in this file.
 - `jskill update` requires a tracked skill and prompts to run `track` first
 - Registry merge preserves git provenance so frontmatter cannot wipe it
 
+### Docs / packaging
+- README oriented for first-time open-source users (marketplace boundary, short Quick Start)
+- CONTRIBUTING.md, GitHub Actions CI, issue templates
+
 ## 0.2.0 — 2026-11-28
 
 ### Added

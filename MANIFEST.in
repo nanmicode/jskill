@@ -1,5 +1,6 @@
 include LICENSE
 include CHANGELOG.md
+include CONTRIBUTING.md
 include README.md
 include pyproject.toml
 include setup.cfg

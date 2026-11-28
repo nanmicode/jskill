@@ -1,6 +1,6 @@
 """Runtime paths and agent target configuration.
 
-V1 physical skill library remains ~/.cursor/skills (no migration).
+Default physical skill library is ~/.cursor/skills (no automatic layout migration).
 Metadata lives under ~/.ai/jskill/ (registry, deploy manifest, collections).
 """
 
